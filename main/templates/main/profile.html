@@ -1,0 +1,19 @@
+{% extends "main/base.html" %}
+{% block title %}Профиль игрока{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <h2>Профиль игрока</h2>
+    <img src="{{ user.profile.avatar.url }}" alt="Аватар" class="avatar">
+    <h3>{{ user.username }}</h3>
+    <p><strong>Уровень Faceit:</strong> {{ user.profile.faceit_level|default:"Не указано" }}</p>
+    <p><strong>О себе:</strong> {{ user.profile.bio|default:"Нет информации" }}</p>
+    <p><strong>Роль в команде:</strong> {{ user.profile.role|default:"Не указано" }}</p>
+    <p><strong>Возраст:</strong> {{ user.profile.age|default:"Не указан" }}</p>
+    <p><strong>Прайм-тайм:</strong> {{ user.profile.prime_time|default:"Не указан" }}</p>
+    <p><strong>Discord:</strong> {{ user.profile.discord|default:"Не указан" }}</p>
+    <p><strong>VK:</strong> {{ user.profile.vk|default:"Не указан" }}</p>
+    <p><strong>Telegram:</strong> {{ user.profile.telegram|default:"Не указан" }}</p>
+    <a href="{% url 'edit_profile' %}" class="edit-button">Редактировать профиль</a>
+</div>
+{% endblock %}

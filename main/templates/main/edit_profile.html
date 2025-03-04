@@ -1,0 +1,39 @@
+{% extends "main/base.html" %}
+{% block title %}Редактирование профиля{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Редактирование профиля</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+       <p><strong>Аватар:</strong></p>
+<img id="avatar-preview" src="{{ user.profile.avatar.url }}" alt="Аватар" width="150">
+
+<p>Загрузите новый аватар:</p>
+<input type="file" id="avatar-input" name="avatar" accept="image/*" onchange="previewAvatar(event)">
+
+<script>
+function previewAvatar(event) {
+    const reader = new FileReader();
+    reader.onload = function(){
+        const output = document.getElementById('avatar-preview');
+        output.src = reader.result;
+    };
+    reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+
+        <p><strong>О себе:</strong> {{ form.bio }}</p>
+        <p><strong>Уровень Faceit:</strong> {{ form.faceit_level }}</p>
+        <p><strong>Роль в команде:</strong> {{ form.role }}</p>
+        <p><strong>Возраст:</strong> {{ form.age }}</p>
+        <p><strong>Прайм-тайм:</strong> {{ form.prime_time }}</p>
+        <p><strong>Discord:</strong> {{ form.discord }}</p>
+        <p><strong>VK:</strong> {{ form.vk }}</p>
+        <p><strong>Telegram:</strong> {{ form.telegram }}</p>
+
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+    </form>
+</div>
+{% endblock %}
