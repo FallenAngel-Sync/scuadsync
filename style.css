@@ -1,0 +1,139 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 45%, #291044 0%, #10091b 45%, #05040a 100%);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 25px;
+}
+
+.screen::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background: #9b35ff;
+    filter: blur(150px);
+    opacity: 0.18;
+    border-radius: 50%;
+}
+
+.system-status {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #c28cff;
+}
+
+.dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #b76aff;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 12px #b76aff;
+}
+
+.content {
+    position: relative;
+    text-align: center;
+    max-width: 600px;
+    animation: appear 1.5s ease;
+}
+
+.subtitle {
+    color: #bd8aff;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(38px, 9vw, 75px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-shadow: 0 0 30px #9d43ff;
+}
+
+h1 span {
+    color: #bb78ff;
+}
+
+.line {
+    width: 100px;
+    height: 2px;
+    background: #bd78ff;
+    margin: 30px auto;
+    box-shadow: 0 0 15px #bd78ff;
+}
+
+.message {
+    color: #d3c4e3;
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+button {
+    margin-top: 40px;
+    padding: 17px 30px;
+    background: transparent;
+    border: 1px solid #b66cff;
+    color: #e6ccff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #9c45e8;
+    box-shadow: 0 0 30px #9c45e8;
+    color: white;
+}
+
+.footer {
+    margin-top: 65px;
+    color: #705582;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
