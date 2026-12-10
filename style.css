@@ -445,3 +445,34 @@ button:active {
     70% { opacity: 1; transform: translateY(8px) scale(1.1); }
     100% { opacity: 0.9; transform: translateY(25px) scale(1.2); }
 }
+/* АДАПТАЦИЯ ВЫСОТЫ ЭКРАНА */
+
+html, body {
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.screen {
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+    box-sizing: border-box;
+    padding-top: 35px;
+    padding-bottom: 50px;
+}
+
+.content {
+    max-height: none;
+}html, body {
+    background: #080510;
+    margin: 0;
+    padding: 0;
+}
+
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    background: #080510;
+    box-sizing: border-box;
+}
